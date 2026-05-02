@@ -1,0 +1,2497 @@
+﻿{
+  "info": {
+    "_postman_id": "e1594a0f-cf6c-4e09-ad9e-4be1cb3a2172",
+    "name": "Brush And Roller",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18198174",
+    "_collection_link": "https://go.postman.co/collection/18198174-e1594a0f-cf6c-4e09-ad9e-4be1cb3a2172?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"devashish\",\r\n    \"email\": \"devrathod@gmail.com\",\r\n    // \"mobile\": 8889524382, // email or mobile any one of them is required , if both so optional \r\n    \"password\": \"123456\",\r\n    \"role\": \"admin\", // role is optonal by default it taking user\r\n    \"fcmToken\": \"dkcdkmdedmeidcwd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushServerUrl}}auth/register",
+              "host": [
+                "{{BrushServerUrl}}auth"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "loginWithPassword",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"type\": \"email\", // type is required for email login == email , mobile login == mobile\r\n    \"email\": \"navanit@gmail.com\",\r\n    // \"mobile\": \"8889524382\",\r\n    \"password\": \"123456\",\r\n    \"role\": \"admin\", // role is optonal by default it taking user\r\n    \"fcmToken\": \"dkcdkmdedmeidcwd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}auth/login",
+              "host": [
+                "{{BrushBaseUrl}}auth"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "loginOrSigninWithEmail",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"devrathod96445@gmail.com\"\r\n    //  \"role\": \"user\" // role is optonal by default it taking user\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}auth/loginOrSignin-with-email",
+              "host": [
+                "{{BrushBaseUrl}}auth"
+              ],
+              "path": [
+                "loginOrSignin-with-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verifyOTPWithEmail",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"devrathod96445@gmail.com\",\r\n    //  \"role\": \"user\", // role is optonal by default it taking user\r\n    \"otp\": \"786065\",\r\n    \"fcmToken\": \"jdnwejfweibcijwd c\",\r\n    //  \"loginType\": \"email\", // optional for other login by others\r\n    \"currentScreen\": \"LANDING_SCREEN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}auth/verify-otp-email",
+              "host": [
+                "{{BrushBaseUrl}}auth"
+              ],
+              "path": [
+                "verify-otp-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "loginOrSigninWithMobile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"mobile\": 8889524382\r\n    // \"role\": \"user\" // role is optonal by default it taking user\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}auth/loginOrSignin-with-mobile",
+              "host": [
+                "{{BrushBaseUrl}}auth"
+              ],
+              "path": [
+                "loginOrSignin-with-mobile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verifyOtpWithMobile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sessionId\": \"6cf9e008-c7c1-4143-9917-fba6f7dd18dc\",\r\n    \"mobile\": 8889524382,\r\n    \"otp\": \"419996\",\r\n  //  \"role\": \"user\", // role is optonal by default it taking user\r\n    \"fcmToken\": \"jdnwejfweibcijwd c\",\r\n  //  \"loginType\": \"mobile\",\r\n    \"currentScreen\": \"LANDING\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.samasong.com/sama-music/auth/verify-otp-mobile",
+              "protocol": "https",
+              "host": [
+                "api",
+                "samasong",
+                "com"
+              ],
+              "path": [
+                "sama-music",
+                "auth",
+                "verify-otp-mobile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "getUser",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}users/get",
+              "host": [
+                "{{BrushServerUrl}}users"
+              ],
+              "path": [
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "68c32f6dc54e49c1ce5b0c47",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateUser",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Sunny",
+                  "type": "text",
+                  "uuid": "adcdff3d-886f-40a1-9cbd-009d5e393cb9",
+                  "disabled": true
+                },
+                {
+                  "key": "address",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "af53c97f-540e-49a0-b916-c1bf105fc7d1",
+                  "disabled": true
+                },
+                {
+                  "key": "email",
+                  "value": "sunny@gmail.com",
+                  "type": "text",
+                  "uuid": "e0dd9786-344b-4acc-a927-ce46e0e7dd77",
+                  "disabled": true
+                },
+                {
+                  "key": "mobile",
+                  "value": "8210574144",
+                  "type": "text",
+                  "uuid": "a8a4f26b-025e-4252-99b0-ca35cc8e8866"
+                },
+                {
+                  "key": "dob",
+                  "value": "2000-10-25",
+                  "type": "text",
+                  "uuid": "feba67e5-29cc-4125-8872-232d8a00662e",
+                  "disabled": true
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "414c75a3-6d75-43ab-98b6-ac83a7d360eb",
+                  "src": "/C:/Users/acar/OneDrive/Pictures/music-genres.jpeg",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}users/update",
+              "host": [
+                "{{BrushBaseUrl}}users"
+              ],
+              "path": [
+                "update"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": null,
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "addSubscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Monthly Growth Plan\",\r\n    \"description\": \"Full access to all premium tools for a month\",\r\n    \"price\": 199,\r\n    \"type\": \"monthly\",\r\n    \"benefits\": [\r\n        \"Unlimited downloads\",\r\n        \"Full analytics dashboard\",\r\n        \"Dedicated support\"\r\n    ],\r\n    \"limitations\": [\r\n        \"Limited team members (max 5)\"\r\n    ],\r\n    \"isActive\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}subscriptions/add",
+              "host": [
+                "{{BrushBaseUrl}}subscriptions"
+              ],
+              "path": [
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "createCategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Sona Masoori",
+                  "type": "text",
+                  "uuid": "1728835c-36ba-4284-a67d-752616bff315"
+                },
+                {
+                  "key": "description",
+                  "value": "Best rice for India",
+                  "type": "text",
+                  "uuid": "69c4a789-b835-4fa0-b01f-77537106eb5b"
+                },
+                {
+                  "key": "image",
+                  "description": "optional by default it take default image",
+                  "type": "text",
+                  "uuid": "1138d99b-28f5-4ed0-97f0-ed938db51bd1",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "description": "optional by default it take true",
+                  "type": "text",
+                  "uuid": "c1328ece-1ad8-4036-a715-a6bfc4156ab1",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushServerUrl}}categories/create",
+              "host": [
+                "{{BrushServerUrl}}categories"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCategory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}categories/get/68f7bdcb461563b476b71cd9",
+              "host": [
+                "{{BrushServerUrl}}categories"
+              ],
+              "path": [
+                "get",
+                "68f7bdcb461563b476b71cd9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllCategories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}categories/getAll",
+              "host": [
+                "{{BrushServerUrl}}categories"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "diwali",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "\"asc\" for ascending order, \"desc\" for decreasing order",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateCategory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Hip",
+                  "type": "text",
+                  "uuid": "bb954c23-bd50-44aa-88ce-5859b436eaa3",
+                  "disabled": true
+                },
+                {
+                  "key": "description",
+                  "value": "hop hop",
+                  "type": "text",
+                  "uuid": "f59d9897-46f2-406e-b72f-45a51a8a59c8",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "true",
+                  "description": "work as toggle if passed in body",
+                  "type": "text",
+                  "uuid": "20a71b2c-4793-49b9-8173-039a83f7c7b6",
+                  "disabled": true
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "8529e30a-33eb-46ee-926e-7062239fffba",
+                  "src": "/C:/Users/acar/OneDrive/Pictures/Saved Pictures/Screenshots/Screenshot 2025-10-05 015005.png",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushServerUrl}}categories/update/68eac7f6515f2f9340150c6a",
+              "host": [
+                "{{BrushServerUrl}}categories"
+              ],
+              "path": [
+                "update",
+                "68eac7f6515f2f9340150c6a"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCategory",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}categories/delete/68eac7f6515f2f9340150c6a",
+              "host": [
+                "{{BrushServerUrl}}categories"
+              ],
+              "path": [
+                "delete",
+                "68eac7f6515f2f9340150c6a"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Privacy&Policy",
+      "item": [
+        {
+          "name": "createPrivacy&Policy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"product purchase\",\r\n    \"description\": \"not to be return\",\r\n    \"isActive\": true // optional\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}privacy-and-policies/create",
+              "host": [
+                "{{BrushBaseUrl}}privacy-and-policies"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getPrivacy&Policy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}privacy-and-policies/get/692b3849fb80cae8a44054a0",
+              "host": [
+                "{{BrushBaseUrl}}privacy-and-policies"
+              ],
+              "path": [
+                "get",
+                "692b3849fb80cae8a44054a0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllPrivacy&Policies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}privacy-and-policies/getAll",
+              "host": [
+                "{{BrushBaseUrl}}privacy-and-policies"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "title",
+                  "value": "product",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "diwali",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "\"asc\" for ascending order, \"desc\" for decreasing order",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updatePrivacy&Policy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"title\": \"product purchase\",\r\n    \"description\": \"not to be return in a day\",\r\n    \"isActive\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}privacy-and-policies/update/692b3849fb80cae8a44054a0",
+              "host": [
+                "{{BrushBaseUrl}}privacy-and-policies"
+              ],
+              "path": [
+                "update",
+                "692b3849fb80cae8a44054a0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deletePrivacy&Policy",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}privacy-and-policies/delete/692b3849fb80cae8a44054a0",
+              "host": [
+                "{{BrushBaseUrl}}privacy-and-policies"
+              ],
+              "path": [
+                "delete",
+                "692b3849fb80cae8a44054a0"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Terms&Conditions",
+      "item": [
+        {
+          "name": "createTerm&Condition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"product purchase\",\r\n    \"description\": \"not to be return\",\r\n    \"isActive\": true // optional\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}terms-and-conditions/create",
+              "host": [
+                "{{BrushBaseUrl}}terms-and-conditions"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getTerm&Condition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}terms-and-conditions/get/692b50f8687079bfbd1c1c94",
+              "host": [
+                "{{BrushBaseUrl}}terms-and-conditions"
+              ],
+              "path": [
+                "get",
+                "692b50f8687079bfbd1c1c94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllTerms&Conditions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}terms-and-conditions/getAll",
+              "host": [
+                "{{BrushBaseUrl}}terms-and-conditions"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "title",
+                  "value": "product",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "diwali",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "\"asc\" for ascending order, \"desc\" for decreasing order",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateTerm&Condition",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"title\": \"product purchase\",\r\n    \"description\": \"not to be return in a day\",\r\n    \"isActive\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}terms-and-conditions/update/692b50f8687079bfbd1c1c94",
+              "host": [
+                "{{BrushBaseUrl}}terms-and-conditions"
+              ],
+              "path": [
+                "update",
+                "692b50f8687079bfbd1c1c94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteTerm&Condition",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}terms-and-conditions/delete/692b50f8687079bfbd1c1c94",
+              "host": [
+                "{{BrushBaseUrl}}terms-and-conditions"
+              ],
+              "path": [
+                "delete",
+                "692b50f8687079bfbd1c1c94"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SubCategories",
+      "item": [
+        {
+          "name": "createSubCategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Hip hop 74",
+                  "type": "text",
+                  "uuid": "1728835c-36ba-4284-a67d-752616bff315"
+                },
+                {
+                  "key": "description",
+                  "value": "Hip hop songs for diwali",
+                  "type": "text",
+                  "uuid": "69c4a789-b835-4fa0-b01f-77537106eb5b"
+                },
+                {
+                  "key": "image",
+                  "description": "optional by default it take default image",
+                  "type": "file",
+                  "uuid": "1138d99b-28f5-4ed0-97f0-ed938db51bd1",
+                  "src": "/C:/Users/acar/OneDrive/Pictures/b84e92f0-cb22-458e-aa27-9abb9a602fdd_1421x699.jpg"
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "description": "optional by default it take true",
+                  "type": "text",
+                  "uuid": "c1328ece-1ad8-4036-a715-a6bfc4156ab1",
+                  "disabled": true
+                },
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "00b6bae8-5a47-4e5b-8d82-cbdad6201268",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushServerUrl}}subCategories/68eb935eadba007ce6b3cfda/create",
+              "host": [
+                "{{BrushServerUrl}}subCategories"
+              ],
+              "path": [
+                "68eb935eadba007ce6b3cfda",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getSubCategory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}subCategories/get/68eb949cadba007ce6b3cfe0",
+              "host": [
+                "{{BrushServerUrl}}subCategories"
+              ],
+              "path": [
+                "get",
+                "68eb949cadba007ce6b3cfe0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllSubCategories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}subCategories/getAll",
+              "host": [
+                "{{BrushServerUrl}}subCategories"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "diwali",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "68eb935eadba007ce6b3cfda",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "\"asc\" for ascending order, \"desc\" for decreasing order",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateSubCategory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Hip",
+                  "type": "text",
+                  "uuid": "bb954c23-bd50-44aa-88ce-5859b436eaa3",
+                  "disabled": true
+                },
+                {
+                  "key": "description",
+                  "value": "hop hop",
+                  "type": "text",
+                  "uuid": "f59d9897-46f2-406e-b72f-45a51a8a59c8",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "true",
+                  "description": "work as toggle if passed in body",
+                  "type": "text",
+                  "uuid": "20a71b2c-4793-49b9-8173-039a83f7c7b6",
+                  "disabled": true
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "8529e30a-33eb-46ee-926e-7062239fffba",
+                  "src": "/C:/Users/acar/OneDrive/Pictures/Saved Pictures/Screenshots/Screenshot 2025-10-11 230941.png",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "68eb935eadba007ce6b3cfda",
+                  "type": "text",
+                  "uuid": "77191513-b1e5-49f1-9904-b9f2d63362e7",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushServerUrl}}subCategories/update/68eb94c2adba007ce6b3cfe8",
+              "host": [
+                "{{BrushServerUrl}}subCategories"
+              ],
+              "path": [
+                "update",
+                "68eb94c2adba007ce6b3cfe8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteSubCategory",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}subCategories/delete/68eb949cadba007ce6b3cfe0",
+              "host": [
+                "{{BrushServerUrl}}subCategories"
+              ],
+              "path": [
+                "delete",
+                "68eb949cadba007ce6b3cfe0"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "createProduct",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "subCategoryId",
+                  "value": "69025bea600580e9ddd73079",
+                  "type": "text",
+                  "uuid": "c14ffdb5-d951-40db-8336-21b66e00830a"
+                },
+                {
+                  "key": "name",
+                  "value": "My choise",
+                  "type": "text",
+                  "uuid": "0369e73b-f043-4c05-bfa0-858713cce041"
+                },
+                {
+                  "key": "description",
+                  "value": "Good rice mumma 's made",
+                  "type": "text",
+                  "uuid": "3dcd3852-b83a-4130-8bcd-1ea9c8ae3ab7"
+                },
+                {
+                  "key": "brand",
+                  "value": "Shri krishna",
+                  "type": "text",
+                  "uuid": "83b8412b-c3df-4907-922a-e817806386b8"
+                },
+                {
+                  "key": "weightInKg",
+                  "value": "12",
+                  "type": "text",
+                  "uuid": "6e41c0d0-3b16-4611-9c9f-c8c235a214dd"
+                },
+                {
+                  "key": "generalPrice",
+                  "value": "1200",
+                  "type": "text",
+                  "uuid": "368fa22b-f9d2-4d75-986b-4409d998f232"
+                },
+                {
+                  "key": "stockQuantity",
+                  "value": "115",
+                  "type": "text",
+                  "uuid": "752635c1-f5da-4a95-b9c1-81d8a397736f"
+                },
+                {
+                  "key": "image",
+                  "description": "optional field",
+                  "type": "file",
+                  "uuid": "99b56808-a3f9-4139-9ec2-c32ce77eae1f",
+                  "src": "/C:/Users/acar/OneDrive/Pictures/Saved Pictures/Screenshots/Screenshot 2025-10-30 202315.png",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "grocery",
+                  "description": "optional field",
+                  "type": "text",
+                  "uuid": "e528032b-4735-4d0d-a0cf-1ac2becbcd54",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "true",
+                  "description": "optional field",
+                  "type": "text",
+                  "uuid": "16a60f4e-7ee6-49b2-acb3-36baf31f35a1",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/create",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllProducts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/getAll",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "690e4108e901db50521ce7bf",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "subCategoryId",
+                  "value": "690f82c1c43b3cf19a8aa14f",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "apple",
+                  "disabled": true
+                },
+                {
+                  "key": "price",
+                  "value": "500",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "100",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "500",
+                  "disabled": true
+                },
+                {
+                  "key": "weightInKg",
+                  "value": "25",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "minWeight",
+                  "value": "0.5",
+                  "disabled": true
+                },
+                {
+                  "key": "maxWeight",
+                  "value": "2",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "generalPrice",
+                  "description": "generalPrice, createdAt, stockQuantity,  weightInKg sort by any one of these",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "asc",
+                  "description": "desc for decending order",
+                  "disabled": true
+                },
+                {
+                  "key": "SKU",
+                  "value": "GROCERY-NVS-BRAND-SADA-RICE-5",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "grocery",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "Bashmati",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "brand",
+                  "value": "Keshari",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "stockQuantity",
+                  "value": "40",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "minStock",
+                  "value": "12",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "maxStock",
+                  "value": "50",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getProduct",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/get/6903ba470d8370c705b45e94",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "get",
+                "6903ba470d8370c705b45e94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteProduct",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/delete/692b3c6c3a4db03ea34527dc",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "delete",
+                "692b3c6c3a4db03ea34527dc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateProductLocations",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"locations\": [\r\n        {\r\n            \"locationId\": \"693dca4654bc7ad1a7683840\",\r\n            \"price\": 1000, // optional  default product price\r\n            \"stockQuantity\": 20 // optional  default product stock \r\n        },\r\n        {\r\n            \"locationId\": \"693dd0d6048bac1461c877bc\",\r\n            \"price\": 10000,\r\n            \"stockQuantity\": 15\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/update-product-locations/692600e7d484ac0d310ffc73",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "update-product-locations",
+                "692600e7d484ac0d310ffc73"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "removeProductLocations",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"locationIds\": [\r\n        \"6939be550c231c59bab2f87e\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/remove-product-locations/692b3c6c3a4db03ea34527dc",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "remove-product-locations",
+                "692b3c6c3a4db03ea34527dc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "checkProductDelivery",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"zipCode\": \"400098\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}products/checkDelivery/692b3c6c3a4db03ea34527dc",
+              "host": [
+                "{{BrushBaseUrl}}products"
+              ],
+              "path": [
+                "checkDelivery",
+                "692b3c6c3a4db03ea34527dc"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Banners",
+      "item": [
+        {
+          "name": "createBanner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "NVS RICE",
+                  "type": "text",
+                  "uuid": "7a6f3585-6ffb-43b5-9a96-8cff229cb541"
+                },
+                {
+                  "key": "description",
+                  "value": "hello ",
+                  "type": "text",
+                  "uuid": "f4ba558c-2200-4708-89a3-c2229fa5ed60"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "c4f26e72-3a89-45ac-ad0a-fc36b8e46f37",
+                  "src": "/C:/Users/acar/Downloads/nvs-logo.jpg"
+                },
+                {
+                  "key": "video",
+                  "type": "file",
+                  "uuid": "02169bfb-6a5e-454d-8bbc-8fea7579fc27",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "33797d37-c573-44f3-b254-5f717d2f40da",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BrushServerUrl}}banners/create",
+              "host": [
+                "{{BrushServerUrl}}banners"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getBanner",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}banners/get/691e1f29b298a0aa21b9e880",
+              "host": [
+                "{{BrushServerUrl}}banners"
+              ],
+              "path": [
+                "get",
+                "691e1f29b298a0aa21b9e880"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllBanners",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}banners/getAll",
+              "host": [
+                "{{BrushServerUrl}}banners"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "diwali",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteBanner",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}banners/delete/6920acf962df34d6535ffc53",
+              "host": [
+                "{{BrushBaseUrl}}banners"
+              ],
+              "path": [
+                "delete",
+                "6920acf962df34d6535ffc53"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "createLocation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"coordinates\": [ // on priority required if not then fill all required details\r\n        14.46,\r\n        75.90\r\n    ],\r\n    \"userId\": \"6937219cf3f52c1e86504fc0\" // optional for user location\r\n    // \"name\": \"Main Shop\", // optional for user location name or product location name\r\n    // \"shopOrBuildingNumber\": \"12A\", // optional for user house no. OR product shop no.\r\n    // \"address\": \"Near Market Road\", // required if coordinates not provided\r\n    // \"city\": \"Davanagere\", // required if coordinates not provided\r\n    // \"district\": \"Davanagere\", // required if coordinates not provided\r\n    // \"zipcode\": \"577007\", // required if coordinates not provided\r\n    // \"state\": \"Karnataka\", // required if coordinates not provided\r\n    // \"area\": \"davanagere taluku\", // optional \r\n    // \"country\": \"India\" // optional \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}locations/create",
+              "host": [
+                "{{BrushBaseUrl}}locations"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getLocation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}locations/get/692763c5da603cbd31249a81",
+              "host": [
+                "{{BrushBaseUrl}}locations"
+              ],
+              "path": [
+                "get",
+                "692763c5da603cbd31249a81"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllLocations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushServerUrl}}locations/getAll?country=india",
+              "host": [
+                "{{BrushServerUrl}}locations"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "NAME",
+                  "disabled": true
+                },
+                {
+                  "key": "shopOrBuildingNumber",
+                  "value": "NUMBER",
+                  "disabled": true
+                },
+                {
+                  "key": "userId",
+                  "value": "USERID",
+                  "disabled": true
+                },
+                {
+                  "key": "address",
+                  "value": "ADDRESS",
+                  "disabled": true
+                },
+                {
+                  "key": "area",
+                  "value": "AREA",
+                  "disabled": true
+                },
+                {
+                  "key": "city",
+                  "value": "CITY",
+                  "disabled": true
+                },
+                {
+                  "key": "district",
+                  "value": "DISTRICT",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "STATE",
+                  "disabled": true
+                },
+                {
+                  "key": "zipcode",
+                  "value": "ZIP",
+                  "disabled": true
+                },
+                {
+                  "key": "country",
+                  "value": "india"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteLocation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}locations/delete/692763c5da603cbd31249a81",
+              "host": [
+                "{{BrushBaseUrl}}locations"
+              ],
+              "path": [
+                "delete",
+                "692763c5da603cbd31249a81"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Carts",
+      "item": [
+        {
+          "name": "addOrUpdateCart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productId\": \"6976656877ab2ec1e5d131f8\",\r\n    \"quantity\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}carts/add-or-update",
+              "host": [
+                "{{BrushBaseUrl}}carts"
+              ],
+              "path": [
+                "add-or-update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RemoveProducts",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"action\": \"decrease\" // \"remove\"   // for remove the product send \"remove\" but if want to decrease quantity then send \"decrease\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}carts/remove/692600e7d484ac0d310ffc73",
+              "host": [
+                "{{BrushBaseUrl}}carts"
+              ],
+              "path": [
+                "remove",
+                "692600e7d484ac0d310ffc73"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}carts/get",
+              "host": [
+                "{{BrushBaseUrl}}carts"
+              ],
+              "path": [
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "6937219cf3f52c1e86504fc0",
+                  "description": "optional if role user",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "clearCart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}carts/clear",
+              "host": [
+                "{{BrushBaseUrl}}carts"
+              ],
+              "path": [
+                "clear"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verifyDelivery",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"zipcode\": \"577000\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}carts/verify-delivery",
+              "host": [
+                "{{BrushBaseUrl}}carts"
+              ],
+              "path": [
+                "verify-delivery"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "createOrder",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"paymentMethod\": \"COD\", // \"ONLINE\"\r\n    \"locationId\": \"69a33602b9671be50d6dbaea\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}orders/create",
+              "host": [
+                "{{BrushBaseUrl}}orders"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verifyOrderPayment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"razorpay_order_id\": \"\",\r\n    \"razorpay_payment_id\": \"\",\r\n    \"razorpay_signature\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}orders/verify-payments",
+              "host": [
+                "{{BrushBaseUrl}}orders"
+              ],
+              "path": [
+                "verify-payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}orders/getAll?userId=6937219cf3f52c1e86504fc0",
+              "host": [
+                "{{BrushBaseUrl}}orders"
+              ],
+              "path": [
+                "getAll"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "orderId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "userId",
+                  "value": "6937219cf3f52c1e86504fc0"
+                },
+                {
+                  "key": "cartId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "locationId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "paymentMethod",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "paymentStatus",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "razorpayOrderId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "deliveryPincode",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minPayableAmount",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPayableAmount",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minSubTotal",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxSubTotal",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minDeliveryCharge",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxDeliveryCharge",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minDistanceKm",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxDistanceKm",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Get Order By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BrushBaseUrl}}orders/get/69c18068358a283a77143175",
+              "host": [
+                "{{BrushBaseUrl}}orders"
+              ],
+              "path": [
+                "get",
+                "69c18068358a283a77143175"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Update Order (Status/PaymentStatus)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"DELIVERED\",\n    \"paymentStatus\": \"SUCCESS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}orders/update/69c18068358a283a77143175",
+              "host": [
+                "{{BrushBaseUrl}}orders"
+              ],
+              "path": [
+                "update",
+                "69c18068358a283a77143175"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "createSettings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushUserToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"delivery\": {\r\n        // \"shopLocationId\": \"65f....\",\r\n        \"baseCharge\": 30,\r\n        \"perKmRate\": 5,\r\n        \"perKgRate\": 1.5,\r\n        \"minDeliveryCharge\": 40,\r\n        \"baseMaxCharge\": 150,\r\n        \"maxPerKgIncrement\": 1.2,\r\n        \"maxPerKmIncrement\": 4,\r\n        \"maxRadiusKm\": 50,\r\n        \"distanceFactor\": 4,\r\n        \"weightFactor\": 6\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}settings/create",
+              "host": [
+                "{{BrushBaseUrl}}settings"
+              ],
+              "path": [
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateSettings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"delivery\": {\r\n        // \"shopLocationId\": \"69878370d1a0ce44619129fa\"\r\n        // \"baseCharge\": 30,\r\n        // \"perKmRate\": 5,\r\n        // \"perKgRate\": 1.5,\r\n        // \"minDeliveryCharge\": 40,\r\n        \"baseMaxCharge\": 150,\r\n        \"maxPerKgIncrement\": 1.2,\r\n        // \"maxPerKmIncrement\": 4,\r\n        // \"maxRadiusKm\": 50,\r\n        \"distanceFactor\": 4,\r\n        \"weightFactor\": 6\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}settings/update",
+              "host": [
+                "{{BrushBaseUrl}}settings"
+              ],
+              "path": [
+                "update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getSettings",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{BrushAdminToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{BrushBaseUrl}}settings/get",
+              "host": [
+                "{{BrushBaseUrl}}settings"
+              ],
+              "path": [
+                "get"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
